@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1001 Motivi ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+input{
+    padding:12px;
+    width:250px;
+    border:none;
+    border-radius:10px;
+    margin:10px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#ff4f88;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#contenuto{
+    display:none;
+    text-align:left;
+    margin-top:30px;
+    max-height:500px;
+    overflow-y:auto;
+}
+
+.motivo{
+    background:rgba(255,255,255,0.15);
+    padding:12px;
+    border-radius:10px;
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="login">
+    <h1>❤️ Per Te ❤️</h1>
+    <p>Inserisci la password segreta</p>
+
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="accedi()">Entra</button>
+</div>
+
+<div id="contenuto">
+    <h1>1001 Motivi Per Cui Ti Amo ❤️</h1>
+
+    <div id="listaMotivi"></div>
+</div>
+
+</div>
+
+<script>
+
+const passwordCorretta = "mary";
+
+function accedi(){
+
+    let pw = document.getElementById("password").value;
+
+    if(pw === passwordCorretta){
+        document.getElementById("login").style.display="none";
+        document.getElementById("contenuto").style.display="block";
+    }else{
+        alert("Password errata ❤️");
+    }
+}
+
+const motivi = [
+
+"Perché il tuo sorriso illumina le mie giornate.",
+"Perché i tuoi occhi sono bellissimi.",
+"Perché mi fai sentire importante.",
+"Perché mi fai ridere.",
+"Perché sei dolce.",
+"Perché sei unica.",
+"Perché mi capisci.",
+"Perché mi supporti.",
+"Perché riesci a migliorare ogni mia giornata.",
+"Perché adoro parlare con te.",
+
+"Perché sei speciale.",
+"Perché mi fai sentire a casa.",
+"Perché sei bellissima.",
+"Perché sei intelligente.",
+"Perché sei premurosa.",
+"Perché sei sincera.",
+"Perché ti prendi cura di me.",
+"Perché adoro la tua voce.",
+"Perché adoro il tuo carattere.",
+"Perché ti penso sempre."
+
+];
+
+const lista = document.getElementById("listaMotivi");
+
+motivi.forEach((motivo,index)=>{
+    lista.innerHTML += `
+        <div class="motivo">
+            <strong>${index+1}.</strong> ${motivo}
+        </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>
