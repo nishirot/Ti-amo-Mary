@@ -105,7 +105,7 @@ function accedi(){
     }
 }
 
-const motivi = [
+const motivi = `
 
 "1. Il tuo sorriso.
 2. Il modo in cui mi guardi.
@@ -308,17 +308,11 @@ const motivi = [
 199. Perché quello che abbiamo è qualcosa a cui tengo davvero."
 200. Perché tra tutte le persone sono felice di aver incontrato proprio te."
 
-];
+`;
 
-const lista = document.getElementById("listaMotivi");
+document.getElementById("listaMotivi").innerHTML =
 
-motivi.forEach((motivo,index)=>{
-    lista.innerHTML += `
-        <div class="motivo">
-            <strong>${index+1}.</strong> ${motivo}
-        </div>
-    `;
-});
+motivi.replace(/\n/g, "<br>");
 
 </script>
 
